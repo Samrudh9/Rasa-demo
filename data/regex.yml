@@ -1,0 +1,6 @@
+version: "3.1"
+
+nlu:
+- regex: student_id
+  examples: |
+    - [A-Za-z]{0,5}\d{3,6}

@@ -1,0 +1,40 @@
+version: "3.1"
+
+intents:
+  - greet
+  - check_cgpa
+  - check_attendance
+  - ask_exam_eligibility
+  - check_academic_status
+  - goodbye
+
+entities:
+  - student_id
+
+slots:
+  student_id:
+    type: text
+    influence_conversation: true
+    mappings:
+    - type: from_entity
+      entity: student_id
+
+responses:
+  utter_greet:
+  - text: "ನಮಸ್ಕಾರ! ಕಾಲೇಜು ವಿದ್ಯಾರ್ಥಿ ಸಹಾಯ ಕೇಂದ್ರಕ್ಕೆ ಸುಸ್ವಾಗತ. ನಿಮ್ಮ CGPA, ಹಾಜರಾತಿ, ಅಥವಾ ಪರೀಕ್ಷಾ ಅರ್ಹತೆಯ ಬಗ್ಗೆ ಕೇಳಿ!"
+
+  utter_ask_student_id:
+  - text: "ದಯವಿಟ್ಟು ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿ ಐಡಿ ಅಥವಾ ರೋಲ್ ಸಂಖ್ಯೆಯನ್ನು ಒದಗಿಸಿ. ಉದಾಹರಣೆ: MIT2026 ಅಥವಾ 45678"
+
+  utter_goodbye:
+  - text: "ಧನ್ಯವಾದಗಳು! ನಿಮಗೆ ಶುಭವಾಗಲಿ. ಮತ್ತೆ ಸಹಾಯ ಬೇಕಾದರೆ ಕೇಳಿ!"
+
+actions:
+  - action_check_cgpa
+  - action_check_attendance
+  - action_check_exam_eligibility
+  - action_check_student_status
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

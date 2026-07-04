@@ -1,0 +1,76 @@
+version: "3.1"
+
+stories:
+- story: user greets
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- story: user checks CGPA directly
+  steps:
+  - intent: check_cgpa
+  - action: action_check_cgpa
+
+- story: greet then check CGPA
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: check_cgpa
+  - action: action_check_cgpa
+
+- story: user checks attendance directly
+  steps:
+  - intent: check_attendance
+  - action: action_check_attendance
+
+- story: greet then check attendance
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: check_attendance
+  - action: action_check_attendance
+
+- story: user asks exam eligibility
+  steps:
+  - intent: ask_exam_eligibility
+  - action: action_check_exam_eligibility
+
+- story: greet then ask exam eligibility
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_exam_eligibility
+  - action: action_check_exam_eligibility
+
+- story: user checks full academic status
+  steps:
+  - intent: check_academic_status
+  - action: action_check_student_status
+
+- story: greet then check full academic status
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: check_academic_status
+  - action: action_check_student_status
+
+- story: user says goodbye
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: greet then CGPA then goodbye
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: check_cgpa
+  - action: action_check_cgpa
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: attendance then eligibility
+  steps:
+  - intent: check_attendance
+  - action: action_check_attendance
+  - intent: ask_exam_eligibility
+  - action: action_check_exam_eligibility

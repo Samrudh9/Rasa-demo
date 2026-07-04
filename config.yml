@@ -1,0 +1,24 @@
+recipe: default.v1
+language: kn
+
+pipeline:
+- name: indicnlp_normalizer.IndicNLPNormalizer
+  language: kn
+- name: WhitespaceTokenizer
+- name: RegexEntityExtractor
+- name: pytorch_bridge.PyTorchIntentClassifier
+- name: FallbackClassifier
+  threshold: 0.3
+  ambiguity_threshold: 0.1
+
+policies:
+- name: MemoizationPolicy
+- name: RulePolicy
+- name: UnexpecTEDIntentPolicy
+  max_history: 5
+  epochs: 100
+- name: TEDPolicy
+  max_history: 5
+  epochs: 100
+  constrain_similarities: true
+assistant_id: 20260624-123214-moderato-gutter
